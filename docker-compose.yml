@@ -10,7 +10,7 @@ services:
         # Nothing is downloaded when the service starts.
         SPEAKER_MODEL_URL: https://github.com/v-i-s-h-a-l-l/Speech-diarize/releases/download/v1.0/speaker_model.onnx
     environment:
-      VOICE_GATE: "${VOICE_GATE:-}"             # empty = off; 0.5 is a good value to try
+      VOICE_GATE: "${VOICE_GATE:-0.5}"          # RNNoise voice gate; set VOICE_GATE=0 to turn it off
     healthcheck:
       test: ["CMD", "python", "-c", "import json, urllib.request as u; assert json.load(u.urlopen('http://localhost:8000/health'))['ready']"]
       interval: 5s

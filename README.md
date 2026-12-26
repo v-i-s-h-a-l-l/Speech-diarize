@@ -27,7 +27,7 @@ curl -F "file=@samples/meeting.wav" http://localhost:8080/diarize
 curl http://localhost:8080/diarize/f71a6e290b68
 # {"status": "processing", "progress": 0.42, "message": "Comparing voices", ...}
 # {"status": "done", "progress": 1.0, "speakers": 4,
-#  "segments": [{"speaker": "Speaker 1", "start": 4.06, "end": 6.2}, ...], ...}
+#  "segments": [{"speaker": "Speaker 1", "start": 4.27, "end": 7.6}, ...], ...}
 
 curl http://localhost:8080/health
 ```
@@ -66,7 +66,7 @@ First three meetings of the AMI test file (`sdm/test/0000.parquet`), chosen befo
 | ES2004c | Full system | 12.40 | 2.91 | 2.25 | 17.55 | 4 of 4 |
 | | Perfect boundaries | 10.33 | 0.00 | 2.16 | 12.49 | 4 of 4 |
 
-**Measured on:** Google Colab, with a T4 GPU for training and scoring. A 3-minute file took 27.7 s on its 2-core CPU. My laptop: TODO model and time.
+**Measured on:** Google Colab, with a T4 GPU for training and scoring. A 3-minute file took 27.7 s on its 2-core CPU. On my laptop (ASUS Vivobook 16, Intel Core Ultra 5 225H, 16 GB; Docker given 8 GB), a 3-minute file took about 7 s. The file was the 30 s sample repeated six times, with the voice gate off. With the gate on, which is the default, the same file took about 28 s on battery power.
 
 ![Truth against system output for five minutes of EN2002b](docs/timeline_test.png)
 
@@ -88,13 +88,13 @@ The system names **one speaker at a time**. This keeps it small and simple, but 
 
 One weakness of my speech detector is that it can mark noise as speech, and the noise is then given to a speaker. Training it on enough noisy audio should help prevent this, but I have not tested that.
 
-Instead, I added an optional voice gate that uses [RNNoise](https://github.com/xiph/rnnoise). It drops detected speech where RNNoise hears no voice. It does not remove noise from the audio. It is **off by default**, and the results above were measured without it. To turn it on:
+Instead, I added a voice gate that uses [RNNoise](https://github.com/xiph/rnnoise). It drops detected speech where RNNoise hears no voice. It does not remove noise from the audio. It is **on by default** in the product. The error tables above come from the notebooks and were measured without it. To turn it off:
 
 ```bash
-VOICE_GATE=0.5 docker compose up
+VOICE_GATE=0 docker compose up
 ```
 
-In PowerShell: `$env:VOICE_GATE="0.5"; docker compose up`
+In PowerShell: `$env:VOICE_GATE="0"; docker compose up`
 
 - **It helped** on a 17.6 s recording of my own: without it, 4.9 s of noise at the start was given to a speaker and the system found three speakers. With it, the noise was dropped and the system found two.
 - **It did harm** on the sample clip: the system found five speakers with it, against four without it.
