@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who spoke when</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Who spoke when</h1>
+      <p>Add a recording of up to 3 minutes to see each speaker on their own row.</p>
+    </header>
+
+    <!-- The board is a timeline from the start: empty, then filling with progress, then with speakers. -->
+    <section id="board" data-state="empty" aria-label="Timeline">
+      <div class="row ruler">
+        <span id="summary"></span>
+        <div class="track" id="ruler" title="Click to move to this time"></div>
+      </div>
+
+      <div id="lanes"></div>
+
+      <div id="intake">
+        <p id="notice" role="alert" hidden></p>
+        <div id="choose">
+          <p class="lead">Drop a recording here</p>
+          <p class="hint">WAV, MP3, M4A, FLAC or OGG. It is processed on this computer and not kept.</p>
+          <button type="button" class="main" id="pick">Choose a file</button>
+          <button type="button" id="sample">Try the sample</button>
+        </div>
+        <div id="working" hidden>
+          <p class="lead" id="stage">Uploading</p>
+          <progress id="bar" max="1" value="0" aria-labelledby="stage"></progress>
+          <p class="hint" id="detail"></p>
+        </div>
+      </div>
+      <div id="playhead" hidden></div>
+    </section>
+
+    <section id="after" hidden>
+      <div class="controls">
+        <audio id="player" controls></audio>
+        <button type="button" id="again">Use another recording</button>
+      </div>
+      <p id="playnote" class="hint" role="status"></p>
+      <details>
+        <summary id="count"></summary>
+        <table>
+          <thead><tr><th scope="col">Speaker</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Length</th></tr></thead>
+          <tbody id="list"></tbody>
+        </table>
+      </details>
+    </section>
+    <input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.webm" hidden>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

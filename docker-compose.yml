@@ -1,0 +1,28 @@
+# Start everything with:  docker compose up
+# Then open http://localhost:8080
+
+services:
+  model-service:
+    build:
+      context: ./service
+      args:
+        # The speaker model is too big for the repository, so the build downloads it from the GitHub release.
+        # Nothing is downloaded when the service starts.
+        SPEAKER_MODEL_URL: https://github.com/v-i-s-h-a-l-l/Speech-diarize/releases/download/v1.0/speaker_model.onnx
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request as u; assert json.load(u.urlopen('http://localhost:8000/health'))['ready']"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "${PORT:-8080}:80"
+    depends_on:
+      model-service:
+        condition: service_healthy
+    restart: unless-stopped

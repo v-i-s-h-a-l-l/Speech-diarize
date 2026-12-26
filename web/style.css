@@ -1,0 +1,74 @@
+:root {
+  --ink: #16232e;
+  --muted: #566673;
+  --rule: #c9d3da;
+  --desk: #e6ecef;
+  --paper: #ffffff;
+  --warn: #a32c1c;
+  --names: 9.5rem;
+  color-scheme: light;
+  font: 1.0625rem/1.5 Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", "DejaVu Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--desk); color: var(--ink); }
+main { max-width: 76rem; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 3rem); }
+h1 { margin: 0; font-size: 2.5rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+header p { margin: 0.5rem 0 2rem; color: var(--muted); }
+
+/* Board */
+#board { position: relative; background: var(--paper); border-top: 3px solid var(--ink); padding: 0 1.25rem 1.25rem; }
+#board.over { background: #f2f7fa; box-shadow: inset 0 0 0 2px var(--ink); }
+.row { display: grid; grid-template-columns: var(--names) 1fr; align-items: center; }
+.track { position: relative; height: 100%; }
+.ruler { height: 2.75rem; font-size: 0.875rem; color: var(--muted); border-bottom: 1px solid var(--rule); }
+.ruler .track { cursor: default; }
+[data-state="done"] .ruler .track { cursor: pointer; }
+.tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--rule); padding: 0.65rem 0 0 0.35rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+.tick:last-child { border: 0; padding: 0.65rem 0.35rem 0 0; transform: translateX(-100%); }
+
+/* One row per speaker */
+.lane { height: 3.5rem; border-bottom: 1px solid var(--rule); }
+.lane b { display: block; font-weight: 600; line-height: 1.2; }
+.lane small { color: var(--muted); font-size: 0.875rem; }
+.segment { position: absolute; top: 0.6rem; bottom: 0.6rem; min-width: 4px; padding: 0; border: 0; border-radius: 2px; background: var(--colour); cursor: pointer; }
+.segment::after { content: ""; position: absolute; inset: -0.6rem -2px; }          /* easier to hit than it looks */
+.segment:hover, .segment.playing { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); z-index: 1; }
+#playhead { position: absolute; top: 0; bottom: 1.25rem; width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; z-index: 2; }
+
+/* Empty and working */
+#intake { min-height: 17rem; display: grid; place-content: center; text-align: center; padding: 1.5rem 0 0.5rem;
+  background: repeating-linear-gradient(transparent 0 calc(3.5rem - 1px), var(--rule) calc(3.5rem - 1px) 3.5rem); }
+#intake > * { background: var(--paper); padding: 0.5rem 1.5rem; }
+[data-state="done"] #intake { display: none; }
+.lead { margin: 0; font-size: 1.375rem; font-weight: 600; }
+.hint { margin: 0.25rem 0 1.25rem; color: var(--muted); }
+#notice { margin: 0 0 0.5rem; max-width: 34rem; color: var(--warn); font-weight: 600; }
+progress { width: min(26rem, 70vw); height: 0.75rem; margin: 1rem 0 0.75rem; appearance: none; border: 0; background: var(--desk); }
+progress::-webkit-progress-bar { background: var(--desk); }
+progress::-webkit-progress-value { background: var(--ink); transition: width 0.4s; }
+progress::-moz-progress-bar { background: var(--ink); }
+
+button { font: inherit; }
+#choose button, #again { padding: 0.55rem 1.1rem; margin: 0 0.25rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--paper); color: var(--ink); cursor: pointer; }
+#choose button.main { background: var(--ink); color: var(--paper); }
+#choose button:hover, #again:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid #257de0; outline-offset: 2px; z-index: 3; }
+
+/* Below the board */
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.25rem; }
+audio { flex: 1 1 20rem; }
+#playnote { min-height: 1.5em; margin: 0.5rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+table { width: 100%; max-width: 40rem; margin-top: 0.75rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.35rem 1rem 0.35rem 0; text-align: left; border-bottom: 1px solid var(--rule); }
+.swatch { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.5rem; background: var(--colour); }
+
+@media (max-width: 40rem) {
+  :root { --names: 5.75rem; }
+  main { padding-top: 1.5rem; }
+  h1 { font-size: 2rem; }
+  #board { padding-inline: 0.75rem; }
+  .tick.minor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
