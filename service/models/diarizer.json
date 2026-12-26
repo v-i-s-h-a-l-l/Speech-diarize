@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "speaker_model": "speechbrain/spkrec-ecapa-voxceleb",
+  "step_seconds": 0.75,
+  "window_seconds": 1.5,
+  "space": "plain",
+  "method": "tree",
+  "threshold": 0.2,
+  "min_share": 0.05,
+  "tuned_on": "diarizers-community/ami, sdm/validation/0000.parquet",
+  "validation": {
+    "missed speech": 16.83,
+    "false alarm": 4.34,
+    "speaker confusion": 4.54,
+    "total error rate": 25.71
+  }
+}
