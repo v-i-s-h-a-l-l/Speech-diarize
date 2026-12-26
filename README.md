@@ -128,4 +128,4 @@ Run `notebooks/speech_detector_training.ipynb`, then `notebooks/speaker_grouping
 - **Data:** [AMI Meeting Corpus](https://huggingface.co/datasets/diarizers-community/ami), CC BY 4.0. The sample clip comes from it.
 - **Speaker model and its network code:** [SpeechBrain ECAPA-TDNN](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb)
 - **Voice gate:** [RNNoise](https://github.com/xiph/rnnoise), through the [pyrnnoise](https://pypi.org/project/pyrnnoise/) package
-- **AI tools:** Claude wrote the notebooks and the product code, and drafted this README. TODO: say what you decided, changed and checked yourself.
+- **AI tools:** I used Claude a lot. It wrote the notebooks and the product code, including the noise filter, and drafted this README. It also organised the repo and ran the automated tests and fresh-clone checks. I ran the app and tried it with my own recording, and noticed that noise was being counted as a speaker. The volume filter didn't fix it, so I suggested trying RNNoise, and it worked on my recording. I chose to keep it on by default, even though it finds one extra speaker on the sample clip.
