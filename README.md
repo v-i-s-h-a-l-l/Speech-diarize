@@ -84,6 +84,21 @@ The system names **one speaker at a time**. This keeps it small and simple, but 
 - **A dominant speaker can hide the others.** In TS3003a the system found one speaker out of four. I did not retune after seeing this, because that would mean tuning on the test file.
 - **Quiet speakers can disappear**, possibly because of the 5% rule. One validation meeting showed three speakers instead of four.
 
+## Noise detected as speech
+
+One weakness of my speech detector is that it can mark noise as speech, and the noise is then given to a speaker. Training it on enough noisy audio should help prevent this, but I have not tested that.
+
+Instead, I added an optional voice gate that uses [RNNoise](https://github.com/xiph/rnnoise). It drops detected speech where RNNoise hears no voice. It does not remove noise from the audio. It is **off by default**, and the results above were measured without it. To turn it on:
+
+```bash
+VOICE_GATE=0.5 docker compose up
+```
+
+In PowerShell: `$env:VOICE_GATE="0.5"; docker compose up`
+
+- **It helped** on a 17.6 s recording of my own: without it, 4.9 s of noise at the start was given to a speaker and the system found three speakers. With it, the noise was dropped and the system found two.
+- **It did harm** on the sample clip: the system found five speakers with it, against four without it.
+
 ## Reproduce the results
 
 Run `notebooks/speech_detector_training.ipynb`, then `notebooks/speaker_grouping.ipynb`, in Colab. Both are saved with their outputs. Settings were chosen on the validation file only. I moved the merge threshold from 0.16 to 0.20, the middle of the flat part of the validation curve, before running the test.
@@ -92,4 +107,5 @@ Run `notebooks/speech_detector_training.ipynb`, then `notebooks/speaker_grouping
 
 - **Data:** [AMI Meeting Corpus](https://huggingface.co/datasets/diarizers-community/ami), CC BY 4.0. The sample clip comes from it.
 - **Speaker model and its network code:** [SpeechBrain ECAPA-TDNN](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb)
+- **Voice gate:** [RNNoise](https://github.com/xiph/rnnoise), through the [pyrnnoise](https://pypi.org/project/pyrnnoise/) package
 - **AI tools:** Claude wrote the notebooks and the product code, and drafted this README. TODO: say what you decided, changed and checked yourself.
