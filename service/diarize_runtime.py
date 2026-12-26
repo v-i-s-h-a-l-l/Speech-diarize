@@ -9,6 +9,7 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.linalg import eigsh
 
 from vad_runtime import HOP, SR, SpeechDetector
+from voice_gate import keep_voiced
 
 BLOCK = 10      # the speaker is decided every 10 frames (0.1 s); speech boundaries stay at 10 ms
 
@@ -163,6 +164,7 @@ class Diarizer:
         if segments is None:
             found = self.detector(wav)
             segments = [np.array([round(t[i] * SR / HOP) for t in found], dtype=int) for i in (0, 1)]
+            segments = keep_voiced(wav, *segments)
         is_speech = np.zeros(n, bool)
         for s, e in zip(*segments):
             is_speech[s:e] = True
