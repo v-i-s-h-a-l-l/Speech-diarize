@@ -1,0 +1,7 @@
+meeting,source,missed speech,false alarm,speaker confusion,total error rate,perfect_boundaries_total,real_speakers,found_speakers
+val_0,IB4010.Array1-01.wav,17.73,3.06,3.53,24.32,19.35,4,4
+val_1,IB4011.Array1-01.wav,14.46,4.26,3.52,22.25,16.28,4,4
+val_2,TS3004d.Array1-01.wav,19.4,7.74,6.23,33.37,21.63,4,4
+val_3,IS1008a.Array1-01.wav,6.55,4.22,1.44,12.21,4.99,4,4
+val_4,ES2011c.Array1-01.wav,17.63,3.24,4.22,25.09,19.23,4,4
+val_5,IB4001.Array1-01.wav,19.61,3.63,7.75,30.99,22.38,4,3

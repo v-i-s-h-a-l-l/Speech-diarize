@@ -1,0 +1,7 @@
+meeting,source,run,missed speech,false alarm,speaker confusion,total error rate,real_speakers,found_speakers
+test_0,EN2002b.Array1-01.wav,Your full system,28.48,2.97,4.5,35.96,4,4
+test_0,EN2002b.Array1-01.wav,Perfect speech boundaries,24.01,0.0,4.65,28.66,4,4
+test_1,TS3003a.Array1-01.wav,Your full system,19.66,2.55,9.35,31.55,4,1
+test_1,TS3003a.Array1-01.wav,Perfect speech boundaries,4.67,0.0,21.52,26.19,4,2
+test_2,ES2004c.Array1-01.wav,Your full system,12.4,2.91,2.25,17.55,4,4
+test_2,ES2004c.Array1-01.wav,Perfect speech boundaries,10.33,0.0,2.16,12.49,4,4

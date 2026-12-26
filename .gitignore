@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# 84 MB: published in the GitHub release instead
+service/models/speaker_model.onnx
+# training cache files, kept locally only
+runs/
