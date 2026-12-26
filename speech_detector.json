@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "window_seconds": 10,
+  "cleanup": {
+    "onset": 0.6,
+    "offset": 0.6,
+    "pad": 0,
+    "min_gap": 50,
+    "min_speech": 10
+  },
+  "model": "small",
+  "parameters": 18833,
+  "epochs": 22,
+  "trained_on": "diarizers-community/ami, sdm/validation/0000.parquet",
+  "held_out_result": {
+    "parameters": 18833,
+    "missed": 2.82,
+    "false_alarm": 5.2,
+    "error": 8.02
+  }
+}

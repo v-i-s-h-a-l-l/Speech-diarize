@@ -1,0 +1,7 @@
+,parameters,missed,false_alarm,error
+always speech,0,0.0,25.04,25.04
+energy threshold,0,5.0,9.26,14.26
+small,18833,2.82,5.2,8.02
+medium,73889,2.86,5.02,7.88
+large,292673,2.55,5.18,7.73
+"medium, no augmentation",73889,3.36,4.89,8.26
