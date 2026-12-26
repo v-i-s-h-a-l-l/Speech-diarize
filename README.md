@@ -2,9 +2,7 @@
 
 Upload a meeting recording of up to three minutes and see who spoke when, with one coloured row per speaker. Click a segment to play it. Everything runs locally on a CPU.
 
-> **Draft: remove this note before submitting.** Still to do: test the *Run it* and *API* sections from a fresh clone with the real models, then fill in every `TODO`.
-
-**Video walkthrough:** TODO link
+**Video walkthrough:** https://youtu.be/yZ2VrjYclfo
 
 ## Run it
 
@@ -26,8 +24,8 @@ curl -F "file=@samples/meeting.wav" http://localhost:8080/diarize
 
 curl http://localhost:8080/diarize/f71a6e290b68
 # {"status": "processing", "progress": 0.42, "message": "Comparing voices", ...}
-# {"status": "done", "progress": 1.0, "speakers": 4,
-#  "segments": [{"speaker": "Speaker 1", "start": 4.27, "end": 7.6}, ...], ...}
+# {"status": "done", "progress": 1.0, "speakers": 5,
+#  "segments": [{"speaker": "Speaker 1", "start": 4.27, "end": 6.02}, ...], ...}
 
 curl http://localhost:8080/health
 ```
