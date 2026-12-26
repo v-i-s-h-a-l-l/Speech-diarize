@@ -34,6 +34,28 @@ curl http://localhost:8080/health
 
 Bad input gets a plain message, for example `{"detail": "The recording is longer than 3 minutes. Cut it to 3 minutes or less."}`.
 
+## Architecture
+
+```mermaid
+flowchart TB
+    B["Browser<br/>one row per speaker, click to play"]
+    subgraph D["docker compose up"]
+        G["gateway (nginx, port 8080)<br/>serves the page and sample, forwards API calls"]
+        subgraph M["model-service (FastAPI, CPU only)"]
+            A["API<br/>checks and decodes the audio, returns a job ID"]
+            Q["Job queue<br/>one recording at a time, in the background"]
+            V["Step 1: speech detector<br/>my small PyTorch model, run with ONNX Runtime"]
+            R["Step 2: voice gate<br/>RNNoise drops speech with no voice in it"]
+            E["Step 3: voice embeddings<br/>pretrained ECAPA on 1.5 s windows"]
+            C["Step 4: grouping<br/>merges similar voices, estimates the speaker count"]
+            A --> Q --> V --> R --> E --> C
+        end
+        G -->|"/diarize and /health"| A
+    end
+    REL["GitHub release v1.0<br/>speaker_model.onnx"] -.->|"downloaded once, at build"| M
+    B <-->|"upload, then ask for progress and result"| G
+```
+
 ## How it works
 
 1. **Find speech.** A small PyTorch model (18,833 parameters), trained from scratch on six AMI meetings, marks speech every 10 ms.
